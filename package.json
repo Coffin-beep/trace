@@ -1,0 +1,55 @@
+{
+  "name": "trace-pcb-editor",
+  "version": "1.0.0",
+  "description": "Trace — веб-редактор печатных плат (PCB Editor): размещение компонентов, трассировка, DRC, экспорт Gerber RS-274X",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "render:demo": "esbuild scripts/render-preview.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/render-preview.mjs --external:@napi-rs/canvas --log-level=warning && cp node_modules/.cache/render-preview.mjs ./render-preview.tmp.mjs && node render-preview.tmp.mjs && rm render-preview.tmp.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Coffin-beep/trace.git"
+  },
+  "keywords": [
+    "pcb",
+    "editor",
+    "gerber",
+    "kicad-like",
+    "react",
+    "canvas"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Coffin-beep/trace/issues"
+  },
+  "homepage": "https://github.com/Coffin-beep/trace#readme",
+  "private": "true",
+  "type": "module",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.81.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.7.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
